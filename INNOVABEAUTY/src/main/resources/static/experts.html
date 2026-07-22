@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Experts - INNOVABEAUTY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .expert-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .expert-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--color-lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+        }
+        .expert-info { flex: 1; }
+        .expert-info h3 { margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .expert-info p { color: #666; margin-bottom: 1rem; }
+        .book-btn { background: #9c27b0; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob pink-blob"></div>
+        <div class="blob lavender-blob"></div>
+        <div class="blob blue-blob"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">INNOVA<span>BEAUTY</span> ✨</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scan</a>
+            <a href="herbs.html">Herbal Remedies</a>
+            <a href="experts.html" class="active">Experts</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 class="section-title text-center">Consult Beauty Experts</h2>
+        
+        <div class="glass-card expert-card fade-in">
+            <div class="expert-avatar">👩🏽‍⚕️</div>
+            <div class="expert-info">
+                <h3>Dr. Priya Sharma</h3>
+                <p>Dermatologist • 10+ Years Experience</p>
+                <p>Specializes in acne treatment, pigmentation, and anti-aging remedies. Offers video and audio consultations.</p>
+                <button class="book-btn" onclick="alert('Booking video consultation with Dr. Sharma...')">Book Video Call (₹500)</button>
+            </div>
+        </div>
+
+        <div class="glass-card expert-card fade-in" style="animation-delay: 0.2s;">
+            <div class="expert-avatar">🧑🏻‍⚕️</div>
+            <div class="expert-info">
+                <h3>Dr. Alan Smith</h3>
+                <p>Cosmetic Chemist • 8 Years Experience</p>
+                <p>Need help understanding product ingredients? Book a chat consultation to review your skincare routine safely.</p>
+                <button class="book-btn" onclick="alert('Booking chat consultation with Dr. Smith...')">Book Chat (₹300)</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

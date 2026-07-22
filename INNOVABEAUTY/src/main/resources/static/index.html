@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnovaBeauty – AI Skincare Intelligence</title>
+  <meta name="description" content="InnovaBeauty: AI-powered skin analysis, ingredient checker, herb guide, and personalized beauty advice. No signup required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showPage('home')">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">InnovaBeauty</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="#" onclick="showPage('scan')" class="nav-link" data-page="scan">Skin Scan</a></li>
+        <li><a href="#" onclick="showPage('ingredients')" class="nav-link" data-page="ingredients">Ingredients</a></li>
+        <li><a href="#" onclick="showPage('herbs')" class="nav-link" data-page="herbs">Herbs</a></li>
+        <li><a href="#" onclick="showPage('products')" class="nav-link" data-page="products">Products</a></li>
+        <li><a href="#" onclick="showPage('chat')" class="nav-link" data-page="chat">AI Chat</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page active">
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">✦ AI-Powered Skincare Intelligence</div>
+        <h1 class="hero-title">
+          Your Skin Deserves<br/>
+          <span class="gradient-text">Intelligent Care</span>
+        </h1>
+        <p class="hero-subtitle">
+          Analyze your skin with AI, decode product ingredients, discover herbal remedies, and get personalized beauty advice — all in one place.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('scan')">
+            <span class="btn-icon">🔬</span> Scan Your Skin
+          </button>
+          <button class="btn-ghost" onclick="showPage('chat')">
+            <span class="btn-icon">💬</span> Ask AI
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Scans Done</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Ingredients</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Herbs</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="skin-orb">
+          <div class="orb-ring ring1"></div>
+          <div class="orb-ring ring2"></div>
+          <div class="orb-ring ring3"></div>
+          <div class="orb-center">
+            <span class="orb-emoji">✦</span>
+            <span class="orb-label">AI Skin Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-header">
+        <span class="section-tag">What We Offer</span>
+        <h2>Discover Every Feature</h2>
+        <p>InnovaBeauty is your complete skincare companion powered by AI</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" onclick="showPage('scan')">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#c9a87c,#e8c5a0)">🔬</div>
+          <h3>AI Skin Scanner</h3>
+          <p>Upload your selfie and get an instant AI-powered skin health report including skin type, hydration, issues, and personalized recommendations.</p>
+          <span class="feature-cta">Try Now →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('ingredients')">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#7c9dc9,#a0c5e8)">🧪</div>
+          <h3>Ingredient Checker</h3>
+          <p>Decode what's really in your skincare products. Get safety ratings, comedogenic scores, and know if ingredients suit your skin concerns.</p>
+          <span class="feature-cta">Check Now →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('herbs')">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#7cc97c,#a0e8a0)">🌿</div>
+          <h3>Herbal Remedies</h3>
+          <p>Explore nature's best skincare solutions. From turmeric to aloe vera — learn benefits, usage methods, and which herbs suit your skin type.</p>
+          <span class="feature-cta">Explore →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('products')">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#c97cc9,#e8a0e8)">🛍️</div>
+          <h3>Product Library</h3>
+          <p>Browse our curated collection of skincare products. Filter by skin concerns, check vegan and cruelty-free status.</p>
+          <span class="feature-cta">Browse →</span>
+        </div>
+        <div class="feature-card" onclick="showPage('chat')">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#c9c97c,#e8e8a0)">💬</div>
+          <h3>AI Beauty Chat</h3>
+          <p>Ask our AI beauty expert anything about skincare, ingredients, routines, and more. Get instant, personalized answers.</p>
+          <span class="feature-cta">Chat Now →</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: linear-gradient(135deg,#c97c7c,#e8a0a0)">🌸</div>
+          <h3>Skin Report History</h3>
+          <p>Track your skin's progress over time. Compare reports, monitor improvements, and adjust your routine based on real data.</p>
+          <span class="feature-cta">View Reports →</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="section-header">
+        <span class="section-tag">Simple Steps</span>
+        <h2>How It Works</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📸</div>
+          <h4>Upload Your Photo</h4>
+          <p>Take a clear selfie or upload an existing photo in good lighting.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h4>AI Analysis</h4>
+          <p>Our AI examines skin texture, tone, hydration, and identifies issues.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">📊</div>
+          <h4>Get Your Report</h4>
+          <p>Receive a detailed skin health report with personalized recommendations.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">✨</div>
+          <h4>Glow Up!</h4>
+          <p>Follow your personalized routine and track your skin's improvement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="section-header">
+        <span class="section-tag">What People Say</span>
+        <h2>Loved by Skincare Enthusiasts</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"InnovaBeauty completely changed how I understand my skin. The ingredient checker alone saved me from so many bad purchases!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#c9a87c,#e8c5a0)">S</div>
+            <div><strong>Sneha R.</strong><br/><small>Beauty Blogger</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"The AI skin scan is incredibly accurate. It detected my dehydration issues that even my dermatologist had to double check!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#7c9dc9,#a0c5e8)">P</div>
+            <div><strong>Priya M.</strong><br/><small>Skincare Enthusiast</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"I love the herbal remedies section. Finally a modern app that combines traditional wisdom with science-backed skincare!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#7cc97c,#a0e8a0)">A</div>
+            <div><strong>Aisha K.</strong><br/><small>Ayurveda Practitioner</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">InnovaBeauty</span>
+          </div>
+          <p>AI-powered skincare intelligence for everyone. No signup, no hassle — just beautiful skin.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Features</h5>
+          <ul>
+            <li><a href="#" onclick="showPage('scan')">Skin Scanner</a></li>
+            <li><a href="#" onclick="showPage('ingredients')">Ingredients</a></li>
+            <li><a href="#" onclick="showPage('herbs')">Herbal Guide</a></li>
+            <li><a href="#" onclick="showPage('products')">Products</a></li>
+            <li><a href="#" onclick="showPage('chat')">AI Chat</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Skin Types</h5>
+          <ul>
+            <li><a href="#">Dry Skin</a></li>
+            <li><a href="#">Oily Skin</a></li>
+            <li><a href="#">Combination</a></li>
+            <li><a href="#">Sensitive</a></li>
+            <li><a href="#">Normal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 InnovaBeauty. Made with love for better skin.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== SKIN SCAN PAGE ===== -->
+  <div id="page-scan" class="page">
+    <div class="page-hero page-hero-scan">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h1>🔬 AI Skin Scanner</h1>
+      <p>Upload your photo and get an instant AI-powered skin analysis report</p>
+    </div>
+    <div class="page-content">
+      <div class="scan-container">
+        <div class="scan-upload-area" id="scanUploadArea">
+          <input type="file" id="skinImageInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+          <div class="upload-placeholder" id="uploadPlaceholder" onclick="document.getElementById('skinImageInput').click()">
+            <div class="upload-icon">📸</div>
+            <h3>Upload Your Selfie</h3>
+            <p>Click or drag and drop a clear photo in good lighting</p>
+            <div class="upload-tips">
+              <span>✓ Face clearly visible</span>
+              <span>✓ Good lighting</span>
+              <span>✓ No heavy makeup</span>
+            </div>
+          </div>
+          <div class="uploaded-preview" id="uploadedPreview" style="display:none">
+            <img id="previewImg" alt="Skin preview" />
+            <button class="btn-secondary" onclick="changeImage()">Change Image</button>
+          </div>
+        </div>
+        <button class="btn-primary scan-btn" id="scanBtn" onclick="analyzeSkin()" disabled>
+          <span class="btn-icon">🤖</span> Analyze My Skin
+        </button>
+
+        <div class="scan-loading" id="scanLoading" style="display:none">
+          <div class="loading-orb"></div>
+          <h3>Analyzing your skin...</h3>
+          <p>Our AI is examining skin texture, tone, hydration levels and more</p>
+          <div class="loading-steps">
+            <div class="loading-step" id="ls1">🔍 Detecting skin type...</div>
+            <div class="loading-step" id="ls2">💧 Measuring hydration...</div>
+            <div class="loading-step" id="ls3">🔬 Identifying concerns...</div>
+            <div class="loading-step" id="ls4">✨ Generating recommendations...</div>
+          </div>
+        </div>
+
+        <div class="scan-results" id="scanResults" style="display:none">
+          <div class="results-header">
+            <h2>Your Skin Report</h2>
+            <div class="results-meta" id="resultsMeta"></div>
+          </div>
+          <div class="results-grid">
+            <div class="result-card score-card">
+              <h4>Skin Score</h4>
+              <div class="score-circle" id="scoreCircle">
+                <svg viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" class="score-bg"/>
+                  <circle cx="50" cy="50" r="42" class="score-fill" id="scoreFill"/>
+                </svg>
+                <div class="score-value" id="scoreValue">--</div>
+              </div>
+              <p id="scoreLabel">Analyzing...</p>
+            </div>
+            <div class="result-card">
+              <h4>Skin Profile</h4>
+              <div class="profile-items" id="profileItems"></div>
+            </div>
+            <div class="result-card">
+              <h4>🚨 Skin Concerns</h4>
+              <div class="tag-list" id="concernsList"></div>
+            </div>
+            <div class="result-card">
+              <h4>✅ Recommended Ingredients</h4>
+              <div class="tag-list green" id="ingredientsList"></div>
+            </div>
+            <div class="result-card full-width">
+              <h4>📋 Personalized Routine</h4>
+              <div class="routine-tabs">
+                <button class="tab-btn active" onclick="switchTab('daily')">Daily</button>
+                <button class="tab-btn" onclick="switchTab('weekly')">Weekly</button>
+              </div>
+              <div class="routine-list" id="dailyRoutine"></div>
+              <div class="routine-list" id="weeklyRoutine" style="display:none"></div>
+            </div>
+            <div class="result-card full-width">
+              <h4>🌿 Herbal Recommendations</h4>
+              <div class="tag-list purple" id="herbalList"></div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="resetScan()">Scan Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INGREDIENTS PAGE ===== -->
+  <div id="page-ingredients" class="page">
+    <div class="page-hero page-hero-ingredients">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h1>🧪 Ingredient Checker</h1>
+      <p>Decode what is really in your skincare products</p>
+    </div>
+    <div class="page-content">
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="ingredientSearch" placeholder="Search ingredient (e.g. Niacinamide, Retinol, AHA...)" oninput="searchIngredients()" />
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterIngredients('all',this)">All</button>
+          <button class="filter-tab" onclick="filterIngredients('safe',this)">Safe</button>
+          <button class="filter-tab" onclick="filterIngredients('acne',this)">Acne-Safe</button>
+          <button class="filter-tab" onclick="filterIngredients('vegan',this)">Vegan</button>
+          <button class="filter-tab" onclick="filterIngredients('avoid',this)">Use With Caution</button>
+        </div>
+      </div>
+      <div class="ingredients-grid" id="ingredientsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== HERBS PAGE ===== -->
+  <div id="page-herbs" class="page">
+    <div class="page-hero page-hero-herbs">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h1>🌿 Herbal Guide</h1>
+      <p>Nature's best skincare secrets, scientifically explained</p>
+    </div>
+    <div class="page-content">
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="herbSearch" placeholder="Search herbs (e.g. Turmeric, Aloe Vera, Neem...)" oninput="searchHerbs()" />
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterHerbs('all',this)">All Skin Types</button>
+          <button class="filter-tab" onclick="filterHerbs('dry',this)">Dry</button>
+          <button class="filter-tab" onclick="filterHerbs('oily',this)">Oily</button>
+          <button class="filter-tab" onclick="filterHerbs('sensitive',this)">Sensitive</button>
+          <button class="filter-tab" onclick="filterHerbs('combination',this)">Combination</button>
+        </div>
+      </div>
+      <div class="herbs-grid" id="herbsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCTS PAGE ===== -->
+  <div id="page-products" class="page">
+    <div class="page-hero page-hero-products">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h1>🛍️ Product Library</h1>
+      <p>Curated skincare products with full ingredient transparency</p>
+    </div>
+    <div class="page-content">
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="productSearch" placeholder="Search products (e.g. Moisturizer, Serum, Toner...)" oninput="searchProducts()" />
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterProducts('all',this)">All</button>
+          <button class="filter-tab" onclick="filterProducts('vegan',this)">Vegan</button>
+          <button class="filter-tab" onclick="filterProducts('crueltyfree',this)">Cruelty Free</button>
+          <button class="filter-tab" onclick="filterProducts('both',this)">Vegan and CF</button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== AI CHAT PAGE ===== -->
+  <div id="page-chat" class="page">
+    <div class="page-hero page-hero-chat">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h1>💬 AI Beauty Expert</h1>
+      <p>Ask anything about skincare, ingredients, and your skin</p>
+    </div>
+    <div class="page-content">
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg ai-msg">
+            <div class="msg-avatar">✦</div>
+            <div class="msg-bubble">
+              <p>Hi! I'm your InnovaBeauty AI assistant. 🌸</p>
+              <p>I can help you with skincare routines, ingredient explanations, herbal remedy suggestions, and skin concern solutions.</p>
+              <p>What's on your mind today?</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-suggestions" id="chatSuggestions">
+          <button class="suggestion-btn" onclick="sendSuggestion('How do I treat acne-prone skin?')">How do I treat acne-prone skin?</button>
+          <button class="suggestion-btn" onclick="sendSuggestion('What ingredients should I avoid for sensitive skin?')">Avoid for sensitive skin?</button>
+          <button class="suggestion-btn" onclick="sendSuggestion('How often should I apply sunscreen?')">How often apply SPF?</button>
+          <button class="suggestion-btn" onclick="sendSuggestion('Best routine for dry skin?')">Best routine for dry skin?</button>
+        </div>
+        <div class="chat-input-area">
+          <textarea id="chatInput" placeholder="Ask me anything about your skin..." rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <span>➤</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

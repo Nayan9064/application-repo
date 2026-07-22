@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient Finder - INNOVABEAUTY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- html5-qrcode library for barcode scanning -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <style>
+        .scanner-container { max-width: 800px; margin: 4rem auto; text-align: center; }
+        #qr-reader { width: 100%; max-width: 500px; margin: 2rem auto; border-radius: 24px; overflow: hidden; background: #fff; }
+        .product-result { display: none; margin-top: 3rem; text-align: left; }
+        .ingredient-list { list-style: none; padding: 0; margin-top: 1rem; }
+        .ingredient-item { 
+            background: rgba(255,255,255,0.7); 
+            padding: 1rem; 
+            border-radius: 12px; 
+            margin-bottom: 0.5rem; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .safe { border-left: 4px solid #4CAF50; }
+        .warning { border-left: 4px solid #FFC107; }
+        .danger { border-left: 4px solid #F44336; }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob pink-blob"></div>
+        <div class="blob lavender-blob"></div>
+        <div class="blob blue-blob"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">INNOVA<span>BEAUTY</span> ✨</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scan</a>
+            <a href="chat.html">Beauty Assistant</a>
+            <a href="product-scanner.html" class="active">Ingredient Finder</a>
+        </div>
+    </nav>
+
+    <main class="container scanner-container fade-in">
+        <div class="glass-card">
+            <h2>Product & Ingredient Scanner</h2>
+            <p style="color: #666; margin-top: 0.5rem;">Scan a product barcode to analyze its ingredients instantly.</p>
+            
+            <div id="qr-reader"></div>
+
+            <div class="product-result glass-card" id="productResult">
+                <h3 id="productName" style="color: #9c27b0; font-size: 1.5rem;">Product Name</h3>
+                <p id="productBrand" style="color: #666; margin-bottom: 1.5rem;">Brand</p>
+                
+                <h4>Ingredient Analysis:</h4>
+                <ul class="ingredient-list" id="ingredientList">
+                    <!-- Ingredients will be injected here -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const html5QrCode = new Html5Qrcode("qr-reader");
+        const productResult = document.getElementById('productResult');
+        let isScanning = true;
+
+        const onScanSuccess = (decodedText, decodedResult) => {
+            if (!isScanning) return;
+            isScanning = false; // pause scanning
+            
+            // Stop camera to show results smoothly
+            html5QrCode.stop().then(() => {
+                fetchProductByBarcode(decodedText);
+            }).catch(err => {
+                console.error(err);
+            });
+        };
+
+        const fetchProductByBarcode = async (barcode) => {
+            try {
+                // In a real app, this calls /api/products/barcode/12345
+                // For this demo, we'll mock the UI update since DB might be empty.
+                const response = await fetch(`/api/products/barcode/${barcode}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    displayProduct(data);
+                } else {
+                    displayMockProduct(barcode); // Mock fallback if not in DB
+                }
+            } catch (e) {
+                displayMockProduct(barcode); // Mock fallback
+            }
+        };
+
+        const displayMockProduct = (barcode) => {
+            document.getElementById('productName').innerText = "Hydrating Face Wash";
+            document.getElementById('productBrand').innerText = `Scanned Barcode: ${barcode}`;
+            
+            const list = document.getElementById('ingredientList');
+            list.innerHTML = `
+                <li class="ingredient-item safe">
+                    <div>
+                        <strong>Glycerin</strong><br>
+                        <small style="color: #666;">Hydration</small>
+                    </div>
+                    <span style="color: #4CAF50;"><i class="fa-solid fa-check-circle"></i> Safe</span>
+                </li>
+                <li class="ingredient-item warning">
+                    <div>
+                        <strong>Fragrance (Parfum)</strong><br>
+                        <small style="color: #666;">Scent</small>
+                    </div>
+                    <span style="color: #FFC107;"><i class="fa-solid fa-exclamation-triangle"></i> Caution (Sensitive Skin)</span>
+                </li>
+            `;
+            
+            productResult.style.display = 'block';
+        };
+
+        const displayProduct = (data) => {
+            document.getElementById('productName').innerText = data.name;
+            document.getElementById('productBrand').innerText = data.brand;
+            
+            const list = document.getElementById('ingredientList');
+            list.innerHTML = '';
+            
+            if (data.ingredients && data.ingredients.length > 0) {
+                data.ingredients.forEach(ing => {
+                    const statusClass = ing.safetyRating > 7 ? 'danger' : (ing.safetyRating > 3 ? 'warning' : 'safe');
+                    const statusIcon = ing.safetyRating > 7 ? 'fa-times-circle' : (ing.safetyRating > 3 ? 'fa-exclamation-triangle' : 'fa-check-circle');
+                    
+                    list.innerHTML += `
+                        <li class="ingredient-item ${statusClass}">
+                            <div>
+                                <strong>${ing.name}</strong><br>
+                                <small style="color: #666;">${ing.purpose || 'Active Ingredient'}</small>
+                            </div>
+                            <span><i class="fa-solid ${statusIcon}"></i> EWG Rating: ${ing.safetyRating}</span>
+                        </li>
+                    `;
+                });
+            } else {
+                list.innerHTML = '<li class="ingredient-item safe">Ingredients list not available.</li>';
+            }
+            
+            productResult.style.display = 'block';
+        };
+
+        // Start scanning
+        const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+        html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess);
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Remedies - INNOVABEAUTY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .herb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .herb-card {
+            padding: 2rem;
+            text-align: left;
+        }
+        .herb-card h3 {
+            color: #9c27b0;
+            margin-bottom: 0.5rem;
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(156, 39, 176, 0.1);
+            color: #9c27b0;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob pink-blob"></div>
+        <div class="blob lavender-blob"></div>
+        <div class="blob blue-blob"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">INNOVA<span>BEAUTY</span> ✨</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scan</a>
+            <a href="herbs.html" class="active">Herbal Remedies</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 class="section-title text-center">Herbal Database</h2>
+        <p class="text-center" style="margin-top: -2rem; margin-bottom: 2rem; opacity: 0.8;">Discover natural cures for your skin type.</p>
+        
+        <div class="herb-grid">
+            <div class="glass-card herb-card beige-card fade-in">
+                <h3>Aloe Vera</h3>
+                <span class="tag">Dry Skin</span> <span class="tag">Sensitive</span>
+                <p><strong>Benefits:</strong> Soothes sunburn, moisturizes without greasiness, fights acne.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> Apply fresh gel directly to the skin for 15 mins daily.</p>
+            </div>
+            
+            <div class="glass-card herb-card beige-card fade-in" style="animation-delay: 0.1s;">
+                <h3>Neem</h3>
+                <span class="tag">Acne-Prone</span> <span class="tag">Oily</span>
+                <p><strong>Benefits:</strong> Antibacterial, clears severe acne, reduces scars.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> Crush leaves into a paste with water, apply as a spot treatment.</p>
+            </div>
+
+            <div class="glass-card herb-card beige-card fade-in" style="animation-delay: 0.2s;">
+                <h3>Turmeric (Haldi)</h3>
+                <span class="tag">Pigmentation</span> <span class="tag">Dullness</span>
+                <p><strong>Benefits:</strong> Anti-inflammatory, brightens skin tone, reduces dark circles.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> Mix a pinch with yogurt or honey; do not leave on for more than 10 mins.</p>
+            </div>
+
+            <div class="glass-card herb-card beige-card fade-in" style="animation-delay: 0.3s;">
+                <h3>Tea Tree</h3>
+                <span class="tag">Acne-Prone</span>
+                <p><strong>Benefits:</strong> Strong antiseptic properties, dries out pimples fast.</p>
+                <p style="margin-top: 0.5rem;"><strong>Usage:</strong> Must dilute with a carrier oil before applying. Use one drop per tablespoon of oil.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

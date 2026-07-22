@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Beauty Assistant - INNOVABEAUTY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            height: 75vh;
+        }
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .chat-header i { font-size: 2rem; color: #e91e63; }
+        .chat-history {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .message {
+            max-width: 80%;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .user-message {
+            background: rgba(30, 30, 30, 0.8);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .ai-message {
+            background: rgba(255, 255, 255, 0.7);
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        @media (prefers-color-scheme: dark) {
+            .ai-message { background: rgba(50, 50, 50, 0.8); color: white; }
+        }
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            gap: 1rem;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.5);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .chat-input:focus {
+            background: rgba(255,255,255,0.9);
+            border-color: #9c27b0;
+        }
+        .send-btn {
+            background: #e91e63;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .send-btn:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob pink-blob"></div>
+        <div class="blob lavender-blob"></div>
+        <div class="blob blue-blob"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">INNOVA<span>BEAUTY</span> ✨</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html">AI Scan</a>
+            <a href="chat.html" class="active">Beauty Assistant</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="glass-card chat-container fade-in">
+            <div class="chat-header">
+                <i class="fa-solid fa-sparkles"></i>
+                <div>
+                    <h2>AI Beauty Assistant</h2>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">Ask me about skincare, routines, or specific products.</p>
+                </div>
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                <div class="message ai-message">
+                    Hi! I'm your InnovaBeauty AI assistant. How can I help you with your skin today?
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Type your skincare question here..." autocomplete="off">
+                <button id="sendBtn" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const chatHistory = document.getElementById('chatHistory');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        const appendMessage = (text, isUser) => {
+            const div = document.createElement('div');
+            div.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            div.innerText = text;
+            chatHistory.appendChild(div);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        };
+
+        const sendMessage = async () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            appendMessage(text, true);
+            chatInput.value = '';
+            
+            // Add a temporary typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai-message';
+            typingDiv.innerText = '...';
+            typingDiv.id = 'typingIndicator';
+            chatHistory.appendChild(typingDiv);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+                
+                document.getElementById('typingIndicator').remove();
+                appendMessage(data.reply, false);
+            } catch (err) {
+                document.getElementById('typingIndicator').remove();
+                appendMessage("Sorry, I'm having trouble connecting to the server.", false);
+            }
+        };
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

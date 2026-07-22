@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Scanner - INNOVABEAUTY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .scanner-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+        .video-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #000;
+            position: relative;
+        }
+        #cameraStream {
+            width: 100%;
+            display: block;
+        }
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .report-card {
+            display: none;
+            margin-top: 3rem;
+            text-align: left;
+        }
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.5);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .stat-box h4 { font-size: 0.9rem; color: #666; margin-bottom: 0.5rem; }
+        .stat-box p { font-size: 1.5rem; font-weight: bold; color: #9c27b0; }
+        .loading-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob pink-blob"></div>
+        <div class="blob lavender-blob"></div>
+        <div class="blob blue-blob"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">INNOVA<span>BEAUTY</span> ✨</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scanner.html" class="active">AI Scan</a>
+        </div>
+    </nav>
+
+    <main class="container scanner-container fade-in">
+        <div class="glass-card">
+            <h2>AI Skin Analysis</h2>
+            <p style="color: #666; margin-top: 0.5rem;">Take a selfie to let our AI analyze your skin health instantly.</p>
+            
+            <div class="video-container">
+                <video id="cameraStream" autoplay playsinline></video>
+                <div class="loading-overlay" id="loadingOverlay">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x" style="color: #9c27b0; margin-bottom: 1rem;"></i>
+                    <p>AI is analyzing your skin...</p>
+                </div>
+            </div>
+
+            <canvas id="canvas" style="display: none;"></canvas>
+
+            <div class="controls">
+                <button class="btn btn-outline" id="startCameraBtn"><i class="fa-solid fa-camera"></i> Start Camera</button>
+                <button class="btn btn-primary" id="captureBtn" style="display: none;"><i class="fa-solid fa-wand-magic-sparkles"></i> Scan My Skin</button>
+            </div>
+        </div>
+
+        <div class="glass-card report-card" id="reportCard">
+            <h3 style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1rem; margin-bottom: 1rem;">Your Personalized Skin Report</h3>
+            <div class="report-grid">
+                <div class="stat-box">
+                    <h4>Skin Score</h4>
+                    <p id="resScore">--/100</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Skin Age</h4>
+                    <p id="resAge">-- Years</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Hydration</h4>
+                    <p id="resHydration">--%</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Skin Type</h4>
+                    <p id="resType">--</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <h4>Issues Detected:</h4>
+                <ul id="resIssues" style="margin-top: 0.5rem; margin-left: 1.5rem; color: #d32f2f;"></ul>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <h4>Recommended Ingredients:</h4>
+                <ul id="resIngredients" style="margin-top: 0.5rem; margin-left: 1.5rem; color: #388e3c;"></ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const video = document.getElementById('cameraStream');
+        const canvas = document.getElementById('canvas');
+        const startCameraBtn = document.getElementById('startCameraBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const reportCard = document.getElementById('reportCard');
+        let stream = null;
+
+        startCameraBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+                video.srcObject = stream;
+                startCameraBtn.style.display = 'none';
+                captureBtn.style.display = 'block';
+            } catch (err) {
+                alert("Camera access denied or unavailable.");
+            }
+        });
+
+        captureBtn.addEventListener('click', async () => {
+            // Draw video frame to canvas
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            // Convert to base64
+            const imageData = canvas.toDataURL('image/jpeg');
+            
+            loadingOverlay.style.display = 'flex';
+            captureBtn.disabled = true;
+
+            try {
+                // Send to Spring Boot Backend API
+                const response = await fetch('/api/scan/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ imageBase64: imageData })
+                });
+
+                const data = await response.json();
+                
+                loadingOverlay.style.display = 'none';
+                captureBtn.disabled = false;
+                
+                // Display Results
+                document.getElementById('resScore').innerText = data.score + '/100';
+                document.getElementById('resAge').innerText = data.skinAge + ' Years';
+                document.getElementById('resHydration').innerText = data.hydration + '%';
+                document.getElementById('resType').innerText = data.skinType;
+                
+                const issuesList = document.getElementById('resIssues');
+                issuesList.innerHTML = '';
+                data.issues.forEach(issue => {
+                    const li = document.createElement('li');
+                    li.innerText = issue;
+                    issuesList.appendChild(li);
+                });
+
+                const ingList = document.getElementById('resIngredients');
+                ingList.innerHTML = '';
+                data.recommendedIngredients.forEach(ing => {
+                    const li = document.createElement('li');
+                    li.innerText = ing;
+                    ingList.appendChild(li);
+                });
+
+                reportCard.style.display = 'block';
+                reportCard.scrollIntoView({ behavior: 'smooth' });
+
+            } catch (err) {
+                loadingOverlay.style.display = 'none';
+                captureBtn.disabled = false;
+                alert("Error connecting to AI API.");
+            }
+        });
+    </script>
+</body>
+</html>
